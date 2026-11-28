@@ -1,0 +1,244 @@
+---
+source: corpus/douglass_what-to-the-slave-is-the-fourth-july.md
+---
+# First-pass annotation, milestones M2 and M5: slices 1 and 2. Sections THE
+# INTERNAL SLAVE TRADE, RELIGIOUS LIBERTY (slice 1) and THE CHURCH RESPONSIBLE,
+# RELIGION IN ENGLAND AND RELIGION IN AMERICA (slice 2) carry argument and claim
+# spans; all other sections are section-only (work/spec.md, Scope Requirements).
+
+- kind: section
+  id: S-preamble
+  title: Apology and Celebration of the Founders
+  summary: "Douglass professes unease at delivering a Fourth of July oration, then recapitulates the Revolution of 1776 and praises the founders, explicitly as a contrast with the degenerate present."
+  regex: '^# What to the Slave Is the Fourth of July'
+- kind: section
+  id: S-the-present
+  title: The Present
+  summary: "Douglass turns from the founders to the present, answers the question of his fitness to celebrate, announces American slavery as his subject, replies to the objection that he should argue rather than denounce, and answers the title question with the mockery verdict."
+  regex: '^## THE PRESENT'
+- kind: section
+  id: S-internal-slave-trade
+  title: The Internal Slave Trade
+  summary: "Charge of a double standard between the denounced foreign and the honored internal slave trade; eyewitness depiction and personal testimony of the trade in operation; then the escalation to the Fugitive Slave Law as nationalized slavery standing alone in tyranny."
+  regex: '^## THE INTERNAL SLAVE TRADE'
+  children:
+    - kind: argument
+      id: A-internal-trade-double-standard
+      regex: 'Take the American slave-trade, which, we are told by the papers.*?their business is deemed honorable\.'
+      labels: [Internal-Trade-Double-Standard]
+      children:
+        - kind: claim
+          id: C-trade-prosperous
+          regex: 'which, we are told by the papers, is especially prosperous just now\..*?In several states, this trade is a chief source of wealth\.'
+          labels: [Trade-Prosperous]
+          supports: [A-internal-trade-double-standard]
+        - kind: claim
+          id: C-selective-condemnation
+          regex: 'It is, however, a notable fact that, while so much execration is poured out by Americans upon those engaged in the foreign slave-trade, the men engaged in the slave-trade between the states pass without condemnation, and their business is deemed honorable\.'
+          labels: [Selective-Condemnation]
+          supports: [A-internal-trade-double-standard]
+    - kind: argument
+      id: A-slave-trade-operation
+      regex: 'Behold the practical operation.*?in the ruling part of the United States\.'
+      labels: [Slave-Trade-Operation]
+      supports: [C-traffic-in-operation]
+    - kind: claim
+      id: C-slave-trade-terrible-reality
+      regex: 'To me the American slave-trade is a terrible reality\.'
+      labels: [Slave-Trade-Terrible-Reality]
+      # Relation withdrawn per RFC 0003 (near-duplicate rewiring): the evaluation→operation edge was a loosely-worded entailment; the testimony grounds the summing claim.
+    - kind: argument
+      id: A-woldfolk-testimony
+      regex: 'When a child, my soul was often pierced with a sense of its horrors\..*?sympathised with me in my horror\.'
+      labels: [Woldfolk-Testimony]
+      # Rewired per RFC 0003 (the evaluation→operation edge was a loosely-worded entailment; the testimony grounds the summing claim); still supports [Slave-Trade-Terrible-Reality].
+      supports: [C-slave-trade-terrible-reality, C-traffic-in-operation]
+    - kind: claim
+      id: C-traffic-in-operation
+      regex: 'this murderous traffic is, to-day, in active operation in this boasted republic\.'
+      labels: [Traffic-In-Operation]
+    - kind: claim
+      id: C-slavery-nationalized
+      regex: 'By an act of the American Congress, not yet two years old, slavery has been nationalized in its most horrible and revolting form\.'
+      labels: [Slavery-Nationalized]
+      supports: [A-fsl-implicates-nation]
+    - kind: argument
+      id: A-fsl-implicates-nation
+      regex: 'The power is co-extensive with the star-spangled banner.*?to hear only his accusers!'
+      labels: [FSL-Implicates-Nation]
+      supports: [C-fsl-stands-alone]
+      children:
+        - kind: claim
+          id: C-fsl-mercy-crime
+          regex: 'The Fugitive Slave Law makes mercy to them, a crime; and bribes the judge who tries them\.'
+          labels: [Mercy-A-Crime]
+          supports: [A-fsl-implicates-nation]
+    - kind: argument
+      id: A-fugitive-slave-law-tyranny
+      regex: 'In glaring violation of justice.*?time and place he may select\.'
+      labels: [FSL-No-Other-Nation]
+      supports: [C-fsl-christian-liberty]
+      children:
+        - kind: claim
+          id: C-fsl-stands-alone
+          regex: 'In glaring violation of justice.*?annals of tyrannical legislation\.'
+          labels: [Fugitive-Slave-Law-Tyranny]
+- kind: section
+  id: S-religious-liberty
+  title: Religious Liberty
+  summary: "The Fugitive Slave Law is pronounced one of the grossest infringements of Christian Liberty; from the churches' silence, a ceremony counterfactual and an inference derive the diagnosis that the church regards religion as empty ceremony, not vital principle."
+  regex: '^## RELIGIOUS LIBERTY'
+  children:
+    - kind: claim
+      id: C-fsl-christian-liberty
+      regex: 'I take this law to be one of the grossest infringements of Christian Liberty'
+      labels: [FSL-Religious-Liberty]
+    - kind: claim
+      id: C-churches-would-regard
+      regex: 'if the churches and ministers of our country.*?they, too, would so regard it\.'
+      labels: [Churches-Would-So-Regard]
+      supports: [A-church-form-not-principle]
+    - kind: claim
+      id: C-church-silence-fsl
+      regex: 'At the very moment that they are thanking God.*?utterly worthless to a world lying in wickedness\.'
+      labels: [Church-Silence-FSL]
+      supports: [A-church-form-not-principle]
+    - kind: argument
+      id: A-ceremony-counterfactual
+      regex: 'Did this law concern.*?queen Mary of Scotland\.'
+      supports: [C-religion-empty-ceremony]
+      labels: [Ceremony-Counterfactual]
+    - kind: argument
+      id: A-church-form-not-principle
+      regex: 'The fact that the church of our country.*?judgement, mercy and faith\."'
+      labels: [Church-Form-Not-Principle]
+      children:
+        - kind: claim
+          id: C-religion-empty-ceremony
+          regex: 'The fact that the church of our country.*?good will towards man\.'
+          labels: [Religion-Empty-Ceremony]
+        - kind: claim
+          id: C-worship-curse
+          regex: 'A worship that can be conducted.*?not a blessing to mankind\.'
+          labels: [Worship-A-Curse]
+        - kind: claim
+          id: C-bible-hypocrites
+          regex: 'The Bible addresses all such persons.*?judgement, mercy and faith\."'
+          labels: [Bible-Hypocrites]
+          # Scriptural-condemnation corroboration is not claim entailment; relation withdrawn per RFC 0003 (R1 rerouting); the textual link is carried by the tree nesting; the claim stays mapped, isolated with a documented comment.
+- kind: section
+  id: S-church-responsible
+  title: The Church Responsible
+  summary: "The church is charged with taking sides with the oppressors as bulwark of slavery, with superlative guilt grounded in its ability to abolish slavery, and Douglass refuses to spare it, qualifying the indictment with stated exceptions."
+  regex: '^## THE CHURCH RESPONSIBLE'
+  children:
+    - kind: argument
+      id: A-church-bulwark
+      regex: 'But the church of this country.*?palmed off upon the world for Christianity\.'
+      labels: [Church-Bulwark]
+      children:
+        - kind: claim
+          id: C-church-takes-sides
+          regex: 'But the church of this country is not only indifferent to the wrongs of the slave, it actually takes sides with the oppressors\.'
+          labels: [Church-Takes-Sides]
+    - kind: argument
+      id: A-welcome-infidelity
+      regex: 'For my part, I would say, welcome infidelity.*?plead for the widow\."'
+      labels: [Welcome-Infidelity]
+      supports: [C-church-takes-sides]
+      children:
+        - kind: claim
+          id: C-popular-church-abomination
+          regex: 'All this we affirm to be true of the popular church.*?we pronounce to be an abomination in the sight of God\.'
+          labels: [Popular-Church-Abomination]
+    - kind: argument
+      id: A-superlative-guilt-inference
+      regex: 'The American church is guilty, when viewed in connection.*?one of omission as well as of commission\.'
+      labels: [Superlative-Guilt-Inference]
+      supports: [C-superlative-guilt]
+      # Argument item added at R1 to mirror <Superlative-Guilt-Inference> (reconstruction + map premise-edge pattern); claim-to-claim relations retargeted per RFC 0003's entailment-grounding rule.
+      # DEVIATION from R1 assignment: A-barnes-authority and A-withheld-powers could not be re-nested as children of this item —
+      # annotation.cue _parentKinds forbids argument-in-argument ("argument cannot be nested in argument A-superlative-guilt-inference",
+      # annotation-render 2026-11-28); as section-level siblings their spans would also overlap this item's span (order check). The span
+      # therefore ends at the 150 omission sentence, covering only the item's children. Flagged to the caller for the schema question.
+      children:
+        - kind: claim
+          id: C-superlative-guilt
+          regex: 'The American church is guilty, when viewed in connection with what it is doing to uphold slavery; but it is superlatively guilty when viewed in connection with its ability to abolish slavery\.'
+          labels: [Superlative-Guilt]
+        - kind: claim
+          id: C-sin-of-omission
+          regex: 'The sin of which it is guilty is one of omission as well as of commission\.'
+          labels: [Sin-Of-Omission]
+          supports: [A-superlative-guilt-inference]
+    - kind: argument
+      id: A-barnes-authority
+      regex: 'Albert Barnes but uttered.*?sustained in it\."'
+      labels: [Barnes-Authority]
+      supports: [C-church-sustains-slavery]
+      children:
+        - kind: claim
+          id: C-church-sustains-slavery
+          regex: 'There is no power out of the church.*?sustained in it\."'
+          labels: [Church-Sustains-Slavery]
+          supports: [A-superlative-guilt-inference]
+    - kind: argument
+      id: A-withheld-powers
+      regex: 'Let the religious press.*?most awful responsibility of which the mind can conceive\.'
+      labels: [Withheld-Powers]
+      supports: [C-superlative-guilt]
+    - kind: argument
+      id: A-do-not-spare-church
+      regex: 'In prosecuting the anti-slavery enterprise.*?obey man''s law before the law of God\."'
+      labels: [Do-Not-Spare-Church]
+      supports: [C-church-takes-sides]
+    - kind: argument
+      id: A-church-exceptions
+      regex: 'My spirit wearies of such blasphemy.*?redemption from his chains\.'
+      labels: [Church-Exceptions]
+      # Corpus 156 is a scope qualification, not an attack on the truth of [Church-Takes-Sides]; relation withdrawn per RFC 0003; [Church-Mass-Not-All] carries the qualification.
+      children:
+        - kind: claim
+          id: C-church-mass-not-all
+          regex: 'In speaking of the American church.*?I thank God that there are\.'
+          labels: [Church-Mass-Not-All]
+- kind: section
+  id: S-religion-england-america
+  title: Religion in England and Religion in America
+  summary: "Comparison with the English church's role in West Indian emancipation, and a catalogue of national inconsistencies ending in the verdict that slavery brands republicanism as a sham, humanity as a base pretence and Christianity as a lie."
+  regex: '^## RELIGION IN ENGLAND'
+  children:
+    - kind: argument
+      id: A-english-church-contrast
+      regex: 'One is struck with the difference.*?instead of a hostile position towards that movement\.'
+      labels: [English-Church-Contrast]
+      supports: [C-church-takes-sides]
+    - kind: argument
+      id: A-national-inconsistency
+      regex: 'Americans! your republican politics.*?a seventh part of the inhabitants of your country\.'
+      labels: [National-Inconsistency]
+      supports: [C-slavery-brands-sham]
+      children:
+        - kind: claim
+          id: C-flagrant-inconsistency
+          regex: 'Americans! your republican politics, not less than your republican religion, are flagrantly inconsistent\.'
+          labels: [Flagrant-Inconsistency]
+    - kind: argument
+      id: A-national-verdict
+      regex: 'Fellow-citizens! I will not enlarge further on your national inconsistencies.*?crush and destroy it forever\!'
+      labels: [National-Verdict]
+      children:
+        - kind: claim
+          id: C-slavery-brands-sham
+          regex: 'The existence of slavery in this country brands your republicanism as a sham, your humanity as a base pretence, and your Christianity as a lie\.'
+          labels: [Slavery-Brands-Sham]
+- kind: section
+  id: S-the-constitution
+  title: The Constitution
+  summary: "The objection that the Constitution sanctions slavery is taken up; Douglass states the inevitable consequence for the framers, rejects the charge against them, affirms the Constitution as a Glorious Liberty Document, and defers the full argument."
+  regex: '^## THE CONSTITUTION'
+- kind: section
+  id: S-conclusion
+  title: Conclusion with Hope
+  summary: "Recapitulation of hope: forces working slavery's downfall, the tendencies of the age linking nations, and the closing jubilee hymn with the personal vow to strive for emancipation."
+  regex: '^Allow me to say, in conclusion'

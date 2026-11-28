@@ -1,0 +1,86 @@
+/*
+  Logical reconstruction: <English-Church-Contrast>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in
+  map.argdown, which carries the argument node of the same title, cross-linked
+  via annotation_ids A-english-church-contrast.
+
+  M7 (M6-gate review gap list): first reconstruction of the cross-section
+  argument (RELIGION IN ENGLAND → THE CHURCH RESPONSIBLE; RFC 0003 decision
+  (b)). The map edge <English-Church-Contrast> +> [Church-Takes-Sides] — the
+  one screen warning `screen.edge-unclear`, dismissed per RFC 0003 D(b) — is
+  now backed by this reconstruction: the conclusion (8) is [Church-Takes-Sides]
+  verbatim (map claim C-church-takes-sides, source line 144), so the edge
+  grounds by statement identity, and the mapper's gloss at [Church-Takes-Sides] ("a
+  hostile position towards the anti-slavery movement is taking sides with the
+  oppressors") is carried as an EXPLICIT premise, (7): the gloss
+  is reconstruction-backed.
+
+  Grain: one argument, not two. The English case is the standard-setting
+  premise inside a single contrast argument, not a separate argument with its
+  own conclusion; the text runs both countries through one and the same
+  equation (the span's paired conditionals, source line 160), and the span is
+  one annotation item (A-english-church-contrast).
+
+  Structure:
+  (1) the English facts — stated (160). The "true to its mission" clause is
+      kept: the text presents the favorable attitude as the church's mission
+      of amelioration in action (the mapper's gist compresses it away).
+  (2) IMPLICIT — the church-attitude equation, generalized from the span's
+      own two instances: for England, "not an anti-church movement, for the
+      reason that the church took its full share" (160); for America, "will
+      cease to be an anti-church movement, when the church of this country
+      shall assume a favorable, instead of a hostile position towards that
+      movement" (160). Two components: the dichotomy (a church's attitude
+      towards an anti-slavery movement is favorable or hostile — the text's
+      own "favorable, instead of a hostile position") and the criterion (the
+      movement counts as anti-church exactly when the church's attitude is
+      hostile). The criterion's hostile side — the movement is anti-church
+      when, and only when, the church is hostile — is the converse of the two
+      stated conditionals; it is the reconstruction's weakest exegetical
+      step. FLAGGED, not closed.
+  (3) the stated English verdict (160: "The anti-slavery movement there was
+      not an anti-church movement"), obtained from (1) and (2).
+  (4) the favorable attitude of the English church, recovered from (3) by
+      (2)'s criterion (intermediate conclusion).
+  (5) the stated contrast (160: "One is struck with the difference between
+      the attitude of the American church towards the anti-slavery movement,
+      and that occupied by the churches in England towards a similar movement
+      in that country").
+  (6) the hostile position of the church of this country (intermediate
+      conclusion): with (2)'s dichotomy, an attitude different from the
+      favorable English one is hostile. The will-cease conditional's
+      present-tense implication (the church would "assume a favorable,
+      instead of a hostile position") is carried by (2) and (6); the gist's
+      "the anti-slavery movement in this country is an anti-church movement"
+      is not a premise here — the hostile-position attribution (6) suffices
+      for the bridge, and the anti-church verdict about the movement does no
+      inferential work (the text uses it diagnostically: the movement's
+      anti-church character is the church's doing).
+  (7) IMPLICIT — the bridge, made explicit per the review direction: a
+      hostile position towards the anti-slavery movement — the movement for
+      the redemption of the slave from his oppressors — is not mere
+      indifference to the slave's wrongs but taking sides with the
+      oppressors. Licensed from the span's own wording ("a favorable, instead
+      of a hostile position towards that movement", 160) and the movement's
+      object ("the great mission of the slave's redemption", 156).
+  (8) = [Church-Takes-Sides], source line 144.
+
+  The English case does real work: (1) yields (3) only through (2)'s
+  criterion, and (3) yields (4), which with (5) drives the hostile-position
+  attribution (6). The contrast is thus load-bearing, not rhetorical color.
+*/
+
+<English-Church-Contrast> {implicit_premises: [2,7]}
+
+(1) The churches in England came forward promptly in the anti-slavery movement there, bound up the wounds of the West Indian slave, restored him to his liberty, and took their full share in prosecuting that movement — true to their mission of ameliorating, elevating and improving the condition of mankind.  // source line 160
+(2) A church's attitude towards an anti-slavery movement is either a favorable position — the church coming forward and taking its full share in prosecuting the movement — or a hostile position; and the movement counts as an anti-church movement when, and only when, its church occupies a hostile position towards it instead of a favorable one.  // implicit premise — the span's own equation, generalized from its two instances (both source line 160)
+-- {"from": [1,2], "scheme": "application of the church-attitude equation to the English case"} --
+(3) The anti-slavery movement in England was not an anti-church movement.  // source line 160
+-- {"from": [2,3], "scheme": "converse application of the church-attitude equation"} --
+(4) The churches in England occupied a favorable position towards the anti-slavery movement in England.  // intermediate conclusion
+(5) The attitude of the American church towards the anti-slavery movement in this country differs from that occupied by the churches in England towards the similar movement in that country.  // source line 160
+-- {"from": [2,4,5], "scheme": "dichotomy of attitudes"} --
+(6) The church of this country occupies a hostile, instead of a favorable, position towards the anti-slavery movement in this country.  // intermediate conclusion
+(7) A church that occupies a hostile position towards the anti-slavery movement — the movement for the redemption of the slave from his oppressors — is not merely indifferent to the wrongs of the slave: it actually takes sides with the oppressors.  // implicit premise — the review-directed bridge, licensed from the span's own wording (source line 160) and the movement's object (source line 156)
+-- {"from": [6,7], "scheme": "subsumption of the hostile position under the standard of complicity"} --
+(8) [Church-Takes-Sides]  // source line 144

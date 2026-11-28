@@ -1,0 +1,43 @@
+/*
+  Logical reconstruction: <Internal-Trade-Double-Standard>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+
+  R1 revision (M5-gate review, accepted): implicit premise (4) weakened — the
+  span (source line 113) states only that the internal trade is especially
+  prosperous, pockets millions every year and is a chief source of wealth; it
+  does not compare its extent and profit with the foreign trade. (4) now
+  asserts the same-kind identification and comparability the text licenses,
+  not superiority.
+
+  M7 charity pass (MR6, critic-pass A1): the comparability-in-scale clause of
+  (4) is DROPPED, not grounded. The span licenses the same-kind identification
+  ("called so, too, in order to divert from it the horror with which the
+  foreign slave-trade is contemplated", 113) and the prosperity facts, but
+  never compares the two trades' extent or profit; Benton's "the price of men
+  was never higher" (113) licenses peak profitability of the internal trade —
+  itself, not a scale comparison with the foreign trade, which by 1852 was
+  largely suppressed. The a-pari scheme needs only the same-kind
+  identification; the prosperity facts show the internal trade to be a grave
+  traffic in its own right, which no premise here needs to state.
+
+  Premises (1) and (3) reuse the map claims verbatim (C-trade-prosperous,
+  C-selective-condemnation); (2) is stated in the argument span (source line
+  113). (4) is an attributed implicit premise: the a-pari identification of
+  the internal with the foreign slave-trade is anchored in the span itself
+  (the name "internal" chosen "probably" "to divert from it the horror with
+  which the foreign slave-trade is contemplated").
+
+  Conclusion (5) is an attributed implicit conclusion: the span states only
+  the "notable fact" (3); the double-standard charge against the nation is
+  implied. Its natural target (the national indictment, source line 107) is
+  outside the slice-1 map scope, so no outgoing edge is grounded here yet.
+*/
+
+<Internal-Trade-Double-Standard> {implicit_premises: [4]}
+
+(1) [Trade-Prosperous]  // source line 113
+(2) The foreign slave-trade has long since been denounced by this government, as piracy, and denounced with burning words, from the high places of the nation, as an execrable traffic; to arrest it, to put an end to it, this nation keeps a squadron, at immense cost, on the coast of Africa; and the duty to extirpate and destroy it is admitted even by our Doctors of Divinity.  // source line 113
+(3) [Selective-Condemnation]  // source line 113
+(4) The slave-trade between the states and the foreign slave-trade are the same kind of traffic — a traffic in human beings.  // implicit premise — same-kind identification only (MR6: the scale clause dropped, see header)
+-- {"from": [1,2,3,4], "scheme": "argument from inconsistency (a pari)"} --
+(5) The American nation applies a double standard to the slave-trade: it pours out execration on those engaged in the foreign slave-trade while deeming the men engaged in the slave-trade between the states honorable — although its own verdict on the foreign trade condemns the traffic as such.  // implicit conclusion

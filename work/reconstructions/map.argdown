@@ -1,19 +1,543 @@
 /*
-  Argument map: central claims, argument gists, dialectical structure.
+  Argument map: claims, argument gists, dialectical structure.
   Owned by: mapper. Included from main.argdown.
   Reference example: method/examples/censorship/reconstructions/map.argdown
+
+  Scope (work/spec.md, Scope Requirements): slices 1 and 2 — THE INTERNAL SLAVE
+  TRADE and RELIGIOUS LIBERTY (slice 1), THE CHURCH RESPONSIBLE and RELIGION IN
+  ENGLAND AND RELIGION IN AMERICA (slice 2). THE PRESENT and THE CONSTITUTION
+  are not mapped yet (section-covered only in the annotations). Edges mirror
+  the annotated relations; arguments whose own conclusions are child spans
+  (<Church-Bulwark>, <National-Verdict>) carry no outgoing edges, and the
+  conclusion is carried by the gist's @[...] reference. <Welcome-Infidelity>
+  is different: its outgoing edge is drawn at the pivot claim [Church-Takes-Sides]
+  (annotated cross-span support; RFC 0003 (b)), so it is not in this list.
+  The two arguments whose natural targets lie outside the mapped scope
+  (<Internal-Trade-Double-Standard>, <Church-Form-Not-Principle>) have no
+  outgoing edges.
+
+  Restructuring milestone R1: relation decisions (a)–(d) and the R1
+  restructurings are documented in work/rfcs/0003-*.md.
+
+  Labels: annotation `labels` used verbatim where given; otherwise coined in
+  the same style (synced with the annotations).
 */
 
 /*******************************/
 /***      Central Claims     ***/
 /*******************************/
 
-[Stub]: This map has not been initialized yet — replace this placeholder with the project's central claims, argument gists, and argument map, following method/examples/censorship/reconstructions/map.argdown. {isInMap: false}
+// Internal slave trade (THE INTERNAL SLAVE TRADE)
+
+[Trade-Prosperous]: The American slave-trade is especially prosperous just now; millions are pocketed every year by dealers in this horrid traffic, and in several states, this trade is a chief source of wealth.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-trade-prosperous"
+}
+
+[Selective-Condemnation]: While so much execration is poured out by Americans upon those engaged in the foreign slave-trade, the men engaged in the slave-trade between the states pass without condemnation, and their business is deemed honorable.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-selective-condemnation"
+}
+
+[Traffic-In-Operation]: This murderous traffic is, to-day, in active operation in this boasted republic.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-traffic-in-operation"
+}
+
+// Span reads "To me the American slave-trade is a terrible reality."; the
+// testimonial first person is dropped so the sentence is a reusable claim.
+[Slave-Trade-Terrible-Reality]: The American slave-trade is a terrible reality.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-slave-trade-terrible-reality"
+}
+
+[Slavery-Nationalized]: By an act of the American Congress, not yet two years old, slavery has been nationalized in its most horrible and revolting form.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-slavery-nationalized"
+}
+
+// Span pronoun "them" resolved to "black men" (its antecedent in the passage).
+[Mercy-A-Crime]: The Fugitive Slave Law makes mercy to black men, a crime; and bribes the judge who tries them.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-fsl-mercy-crime"
+}
+
+[Fugitive-Slave-Law-Tyranny]: In glaring violation of justice, in shameless disregard of the forms of administering law, in cunning arrangement to entrap the defenceless, and in diabolical intent, this Fugitive Slave Law stands alone in the annals of tyrannical legislation.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-fsl-stands-alone"
+}
+
+// Religious liberty (RELIGIOUS LIBERTY)
+
+// Span reads "I take this law to be one of the grossest infringements of
+// Christian Liberty"; "I take" is dropped (the claim states the verdict) and
+// the deictic "this law" resolved to the Fugitive Slave Law.
+[FSL-Religious-Liberty]: The Fugitive Slave Law is one of the grossest infringements of Christian Liberty.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-fsl-christian-liberty"
+}
+
+// "so regard it" refers to the Fugitive Slave Law as an infringement of
+// Christian Liberty ([FSL-Religious-Liberty]). Conditional premise of the
+// modus-tollens inference in <Church-Form-Not-Principle>.
+[Churches-Would-So-Regard]: If the churches and ministers of our country were not stupidly blind, or most wickedly indifferent, they, too, would so regard it.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-churches-would-regard"
+}
+
+// Span pronoun "they" resolved to "the churches".
+[Church-Silence-FSL]: At the very moment that they are thanking God for the enjoyment of civil and religious liberty, and for the right to worship God according to the dictates of their own consciences, the churches are utterly silent in respect to a law which robs religion of its chief significance, and makes it utterly worthless to a world lying in wickedness.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-church-silence-fsl"
+}
+
+// Span reads "The fact that the church of our country, (with fractional
+// exceptions,) does not esteem 'the Fugitive Slave Law' as a declaration of
+// war against religious liberty, implies that that church regards religion
+// simply as a form of worship, an empty ceremony, and not a vital principle,
+// requiring active benevolence, justice, love and good will towards man.";
+// recast to the operative content — the inference wrapper drops, the
+// diagnosis stays, nearly all span wording kept (the modus-ponens conclusion
+// (6) of <Church-Form-Not-Principle>); annotation span and label untouched.
+[Religion-Empty-Ceremony]: The church of our country, (with fractional exceptions,) regards religion simply as a form of worship, an empty ceremony, and not a vital principle, requiring active benevolence, justice, love and good will towards man.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-religion-empty-ceremony"
+}
+
+// R1 (RFC 0003 Decision 1): premise (10) of <Church-Form-Not-Principle>,
+// asserted with its own condition baked into the span's content (corpus 140).
+[Worship-A-Curse]: A worship that can be conducted by persons who refuse to give shelter to the houseless, to give bread to the hungry, clothing to the naked, and who enjoin obedience to a law forbidding these acts of mercy, is a curse, not a blessing to mankind.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-worship-curse"
+}
+
+[Bible-Hypocrites]: The Bible addresses all such persons as "scribes, pharisees, hypocrites, who pay tithe of mint, anise, and cummin, and have omitted the weightier matters of the law, judgement, mercy and faith."
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-bible-hypocrites"
+}
+
+// The Church Responsible (THE CHURCH RESPONSIBLE)
+
+// Span reads "But the church of this country is not only indifferent to the
+// wrongs of the slave, it actually takes sides with the oppressors."; the
+// adversative "But" (cohesion with the preceding RELIGIOUS LIBERTY section)
+// is dropped so the sentence is a reusable claim.
+[Church-Takes-Sides]: The church of this country is not only indifferent to the wrongs of the slave, it actually takes sides with the oppressors.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-church-takes-sides"
+}
+
+// Span reads "All this we affirm to be true of the popular church and the
+// popular worship of our land and nation—a religion, a church, and a worship
+// which, on the authority of inspired wisdom, we pronounce to be an
+// abomination in the sight of God."; the first-person affirmation wrapper
+// ("All this we affirm ... we pronounce") is dropped so the sentence is a
+// reusable claim, as with [FSL-Religious-Liberty]; the verdict is kept
+// verbatim.
+[Popular-Church-Abomination]: The popular church and the popular worship of our land and nation are, on the authority of inspired wisdom, an abomination in the sight of God.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-popular-church-abomination"
+}
+
+[Superlative-Guilt]: The American church is guilty, when viewed in connection with what it is doing to uphold slavery; but it is superlatively guilty when viewed in connection with its ability to abolish slavery.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-superlative-guilt"
+}
+
+// Span pronoun "it" resolved to "the American church" (the subject of the
+// preceding verdict, corpus 148).
+[Sin-Of-Omission]: The sin of which the American church is guilty is one of omission as well as of commission.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-sin-of-omission"
+}
+
+// Barnes's declaration, quoted with the endorsement of corpus 150; kept as the
+// quoted sentence so the claim stays the reusable content of the authority
+// argument <Barnes-Authority>.
+[Church-Sustains-Slavery]: There is no power out of the church that could sustain slavery an hour, if it were not sustained in it.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-church-sustains-slavery"
+}
+
+// Span reads "In speaking of the American church, however, let it be
+// distinctly understood that I mean the great mass of the religious
+// organizations of our land. There are exceptions, and I thank God that there
+// are."; the first-person announcement is dropped and the scope qualification
+// recast on the object level: the narrowed verdict (the great mass takes
+// sides, with exceptions) is the joint content of corpus 144 and 156.
+[Church-Mass-Not-All]: The great mass of the religious organizations of the land takes sides with the oppressors, but not every one of them does; there are exceptions.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-church-mass-not-all"
+}
+
+// Religion in England and America (RELIGION IN ENGLAND AND RELIGION IN
+// AMERICA)
+
+// Span reads "Americans! your republican politics, not less than your
+// republican religion, are flagrantly inconsistent."; the vocative is dropped
+// and the possessive "your" resolved to "the Americans".
+[Flagrant-Inconsistency]: The republican politics, not less than the republican religion, of the Americans are flagrantly inconsistent.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-flagrant-inconsistency"
+}
+
+// Span possessives "your" resolved to "American" (the addressed Americans).
+[Slavery-Brands-Sham]: The existence of slavery in this country brands American republicanism as a sham, American humanity as a base pretence, and American Christianity as a lie.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "C-slavery-brands-sham"
+}
 
 /*******************************/
 /***     Argument Gists      ***/
 /*******************************/
 
+// Natural target is the national indictment of THE PRESENT ("There is not a
+// nation on the earth guilty of practices, more shocking and bloody", source
+// line 107) — outside the slice-1 map scope and not annotated as a span; the
+// argument stays unconnected until that section is mapped.
+// Wording note (compression): the cut catalogue — the foreign trade
+// denounced as piracy, execrated with burning words from the high places of
+// the nation as an execrable traffic, its extirpation admitted as a duty even
+// by the Doctors of Divinity, and the internal trade's prosperity (millions
+// pocketed yearly, a chief source of wealth in several states) — is carried
+// by [Trade-Prosperous] and [Selective-Condemnation], whose wording the
+// premises reuse.
+<Internal-Trade-Double-Standard>: Because the foreign slave-trade has long since been denounced and execrated by the government and the high places of the nation as an execrable traffic, while the slave-trade between the states, especially prosperous just now, passes without condemnation and its business is deemed honorable, the American nation applies a double standard to the slave-trade: it pours out execration on those engaged in the foreign slave-trade while deeming the men engaged in the slave-trade between the states honorable — although its own verdict on the foreign trade condemns the traffic as such.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-internal-trade-double-standard"
+}
+
+<Slave-Trade-Operation>: Because the practical operation of this internal slave-trade, sustained by American politics and American religion, drives droves of human stock from the Potomac to the slave market at New Orleans and sells them, singly or in lots, to suit purchasers at the auction, this murderous traffic is, to-day, in active operation in this boasted republic, therefore @[Traffic-In-Operation].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-slave-trade-operation"
+}
+
+<Woldfolk-Testimony>: Because, when a child, the horrors of the American slave-trade were a matter of daily experience — watching from the wharves the slave ships in the Basin anchored with their cargoes of human flesh, Austin Woldfolk's grand slave mart at the head of Pratt Street, and the chained gangs passing at midnight with their piteous cries — the American slave-trade is a terrible reality, therefore @[Slave-Trade-Terrible-Reality].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-woldfolk-testimony"
+}
+
+<FSL-Implicates-Nation>: Because slavery has been nationalized in its most horrible and revolting form and the power to hold, hunt, and sell men, women, and children as slaves is co-extensive with the star-spangled banner and American Christianity — enforced by law-makers, the President and the ecclesiastics as a duty, and leaving black men neither law, justice, humanity, nor religion — this Fugitive Slave Law stands alone in the annals of tyrannical legislation, therefore @[Fugitive-Slave-Law-Tyranny].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-fsl-implicates-nation"
+}
+
+// The annotated support edge to [FSL-Religious-Liberty] is grounded in the
+// deictic "this law" of RELIGIOUS LIBERTY (source line 138), which refers back
+// to the Fugitive Slave Law. The premise restates [Fugitive-Slave-Law-Tyranny]
+// (same passage, source line 134); the annotation gives no separate relation
+// between the two, so the map adds none.
+<FSL-No-Other-Nation>: Because the Fugitive Slave Law stands alone in the annals of tyrannical legislation — no other nation on the globe having the brass and the baseness to put such a law on the statute-book, and a standing offer remaining to confront any disbeliever — it is one of the grossest infringements of Christian Liberty, therefore @[FSL-Religious-Liberty].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-fugitive-slave-law-tyranny"
+}
+
+// Wording note (compression): the cut catalogue of the imaginary ceremonial
+// law — abridging the right to sing psalms, to partake of the sacrament, or
+// to engage in any of the ceremonies of religion — is summarized as "a law
+// that abridged only the ceremonies of religion"; the doubled "general shout
+// ... instant repeal" is cut with it.
+<Ceremony-Counterfactual>: Because a law that abridged only the ceremonies of religion — the "mint, anise and cummin" — would be smitten by the thunder of a thousand pulpits, with a general shout from the church demanding instant repeal, while the law which robs religion of its chief significance meets no such thunder, the church's silence implies that it regards religion simply as a form of worship, an empty ceremony, and not a vital principle, therefore @[Religion-Empty-Ceremony].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-ceremony-counterfactual"
+}
+
+<Church-Form-Not-Principle>: Because the church of our country, (with fractional exceptions,) does not esteem "the Fugitive Slave Law" as a declaration of war against religious liberty, and esteems sacrifice above mercy, psalm-singing above right doing, solemn meetings above practical righteousness, the worship that can be conducted by persons who enjoin obedience to a law forbidding acts of mercy is a curse, not a blessing to mankind — and therefore the worship of the church of our country is a curse, not a blessing to mankind.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-church-form-not-principle"
+}
+
+// The Church Responsible (THE CHURCH RESPONSIBLE)
+
+// The argument's own conclusion is its child span C-church-takes-sides
+// (intra-span): no cross-span relation is annotated, so no map edge is drawn;
+// the @[Church-Takes-Sides] reference carries it.
+// Corpus 144's "not only indifferent to the wrongs of the slave" presupposes
+// the slice-1 silence diagnosis (RELIGIOUS LIBERTY) as cohesion, not as a
+// premise: the inference runs from the bulwark, shield and Divine-sanction
+// evidence alone, so no premise edge from [Religion-Empty-Ceremony] or
+// <Church-Form-Not-Principle> is drawn.
+<Church-Bulwark>: Because the church of this country has made itself the bulwark of American slavery and the shield of American slave-hunters, and many of its most eloquent Divines, who stand as the very lights of the church, have shamelessly given the sanction of religion and the Bible to the whole slave system — teaching that man may, properly, be a slave; that the relation of master and slave is ordained of God; and that to send back an escaped bondman to his master is clearly the duty of all the followers of the Lord Jesus Christ, this horrible blasphemy palmed off upon the world for Christianity — the church of this country is not only indifferent to the wrongs of the slave, it actually takes sides with the oppressors, therefore @[Church-Takes-Sides].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-church-bulwark"
+}
+
+// "those Divines" resolved to the most eloquent Divines of corpus 144.
+// [Popular-Church-Abomination] is the argument's intermediate conclusion (the
+// "All this we affirm" verdict within its span, corpus 146); no annotated
+// relation, no map edge.
+// Wording note (compression): the cut clauses — the religion "favors the
+// rich against the poor", and "welcome anything!" after the infidelity/
+// atheism cry — are dropped; the Divines' teaching that carries the verdict
+// (tyrants and thugs, stay there / oppress on) is kept.
+<Welcome-Infidelity>: Because the popular church's religion — the gospel as preached by those Divines — is a religion for oppressors, tyrants, man-stealers and thugs, which divides mankind into two classes, tyrants and slaves, and says to the man in chains, stay there, and to the oppressor, oppress on, so that one would say, welcome infidelity! welcome atheism! in preference to it — the popular church and the popular worship of our land and nation are, on the authority of inspired wisdom, an abomination in the sight of God — the church of this country takes sides with the oppressors, therefore @[Church-Takes-Sides].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-welcome-infidelity"
+}
+
+// R1: node for the reconstruction superlative-guilt.argdown (the section's
+// central argument, synopsis F). The (10) superlative bridge is the
+// reconstruction's flagged salient gap — exhibited, not closed.
+<Superlative-Guilt-Inference>: Because the American church takes sides with the oppressors of the slave, and so is guilty when viewed in connection with what it is doing to uphold slavery; because slavery would not be sustained an hour unless it were sustained in the church, so the church has the ability to abolish it; and because the church's sin of omission is precisely its withholding of that ability — failing to array its immense powers against slavery — the American church is superlatively guilty when viewed in connection with its ability to abolish slavery, therefore @[Superlative-Guilt].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-superlative-guilt-inference"
+}
+
+// [Church-Sustains-Slavery] is the argument's conclusion (its child span,
+// quoted from Barnes): intra-span, no map edge. Barnes's authority is recast
+// as the common-sense endorsement the text itself gives ("Source S says p" as
+// a reason for p recasts to p, [CORE-OBJECT-LEVEL]).
+<Barnes-Authority>: Because Albert Barnes but uttered what the common sense of every man at all observant of the actual state of the case will receive as truth, when he declared that there is no power out of the church that could sustain slavery an hour, if it were not sustained in it, therefore @[Church-Sustains-Slavery].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-barnes-authority"
+}
+
+<Withheld-Powers>: Because if the religious press, the pulpit, the Sunday school, the conference meeting, the great ecclesiastical, missionary, Bible and tract associations of the land arrayed their immense powers against slavery and slave-holding, the whole system of crime and blood would be scattered to the winds — and that they do not do this involves them in the most awful responsibility of which the mind can conceive — the American church is superlatively guilty when viewed in connection with its ability to abolish slavery, therefore @[Superlative-Guilt].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-withheld-powers"
+}
+
+// First person "we"/"us" (the anti-slavery enterprise and its promoters)
+// recast third person; the quoted teaching kept verbatim, as with
+// [Bible-Hypocrites].
+// Wording note (compression): the cut clauses — the champions as "the chosen
+// men of American theology", the teaching "against the example of the
+// Hebrews and against the remonstrance of the Apostles", and the doubled
+// "a fire so deadly having proceeded upon its ranks" — are dropped; the
+// battle-arrayed threshold, the Northern-pulpit fire and the quoted
+// man's-law-before-God's-law teaching carry the premise.
+<Do-Not-Spare-Church>: Because, in prosecuting the anti-slavery enterprise, the plea to spare the church and the ministry cannot be granted — the enterprise is met on the threshold of its efforts for the redemption of the slave by the church and ministry of the country in battle arrayed against it, a fire so deadly having proceeded upon its ranks from the Northern pulpit, where the champions of oppressors have in utter denial of the authority of Him by whom they professed to be called to the ministry, deliberately taught, "that we ought to obey man's law before the law of God" — the church of this country is not only indifferent to the wrongs of the slave, it actually takes sides with the oppressors, therefore @[Church-Takes-Sides].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-do-not-spare-church"
+}
+
+// The span's first-person announcement is dropped; [Church-Mass-Not-All]
+// recasts the qualification on the object level (see that node's comment).
+// R1 (RFC 0003, Decision 3): this argument and [Church-Mass-Not-All] are
+// documented unlinked nodes (see the [Church-Takes-Sides] map comment).
+<Church-Exceptions>: Because @[Church-Mass-Not-All] — noble men are found among the exceptions, scattered all over the Northern States, of whom Henry Ward Beecher of Brooklyn and Samuel J. May of Syracuse are shining examples, and upon these men lies the duty to inspire the anti-slavery ranks with high religious faith and zeal, and to cheer on the great mission of the slave's redemption from his chains — not every church of the land takes sides with the oppressors.
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-church-exceptions"
+}
+
+// Religion in England and America (RELIGION IN ENGLAND AND RELIGION IN
+// AMERICA)
+
+// The annotated support runs cross-section (RELIGION IN ENGLAND → THE CHURCH
+// RESPONSIBLE); decision (b), recorded in RFC 0003.
+// Wording note (compression): the cut clause — the English church "true to
+// its mission of ameliorating, elevating and improving the condition of
+// mankind" — is dropped; the prompt coming-forward, the wounds bound and the
+// full share in the movement carry the contrast.
+<English-Church-Contrast>: Because one is struck with the difference between the attitude of the American church towards the anti-slavery movement and that occupied by the churches in England towards a similar movement in that country — there the church came forward promptly, bound up the wounds of the West Indian slave and restored him to his liberty, taking its full share in prosecuting that movement, so that it was not an anti-church movement — the anti-slavery movement in this country is an anti-church movement, and will cease to be one only when the church of this country shall assume a favorable, instead of a hostile position towards it, therefore @[Church-Takes-Sides].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-english-church-contrast"
+}
+
+// [Flagrant-Inconsistency] (corpus 162, opening sentence) is the argument's
+// intermediate conclusion summarizing the catalogue of inconsistencies. The
+// argument continues to the verdict @[Slavery-Brands-Sham] (the annotated
+// support; the edge is drawn at that claim) — the gist tail is trimmed.
+// Wording note (compression): the cut sub-clauses — the power "as embodied in
+// the two great political parties", "pride themselves on their Democratic
+// institutions", and the banquets and money poured out "like water" on the
+// honoured fugitives — are dropped; the four inconsistencies carry the
+// premise.
+<National-Inconsistency>: Because the Americans boast of their love of liberty, their superior civilization and their pure Christianity, while the whole political power of the nation is solemnly pledged to support and perpetuate the enslavement of three millions of their countrymen; because they hurl their anathemas at the crowned headed tyrants of Russia and Austria, while they themselves consent to be the mere tools and body-guards of the tyrants of Virginia and Carolina; because they invite to their shores fugitives of oppression from abroad, while the fugitives from their own land they advertise, hunt, arrest, shoot and kill; and because they shed tears over fallen Hungary and are all on fire at the mention of liberty for France or for Ireland, while they are as cold as an iceberg at the thought of liberty for the enslaved of America — the republican politics, not less than the republican religion, of the Americans are flagrantly inconsistent, therefore @[Flagrant-Inconsistency].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-national-inconsistency"
+}
+
+// The argument's own conclusion is its child span C-slavery-brands-sham
+// (intra-span): the annotated support of the verdict comes from
+// <National-Inconsistency>, so no map edge is drawn from this argument —
+// as for <Church-Bulwark>.
+// Wording note (compression): the gist keeps the leading charges; the cut
+// catalogue — the antagonistic force in its government, the enemy of
+// improvement, the deadly foe of education, fostering pride, breeding
+// insolence, promoting vice, sheltering crime, a curse to the earth — is
+// dropped; the foreign and domestic ruin plus the sheet-anchor clinging
+// carry the premise.
+<National-Verdict>: Because the existence of slavery destroys the nation's moral power abroad, corrupts its politicians at home, saps the foundation of religion, makes its name a hissing and a byword to a mocking earth, seriously disturbs and endangers its Union, fetters its progress, and is yet clung to as the sheet anchor of all its hopes — the existence of slavery in this country brands American republicanism as a sham, American humanity as a base pretence, and American Christianity as a lie, therefore @[Slavery-Brands-Sham].
+{
+  annotation_ids:
+    work/annotations/douglass_what-to-the-slave-is-the-fourth-july.yml:
+      - "A-national-verdict"
+}
+
 /*******************************/
 /***      Argument Map       ***/
 /*******************************/
+
+# The Internal Slave Trade
+
+[Traffic-In-Operation]
+  <+ <Slave-Trade-Operation>
+  <+ <Woldfolk-Testimony>
+
+// R1 (RFC 0003, Decision 5): the summing claim is grounded directly by the
+// testimony, parallel to <Slave-Trade-Operation>.
+[Slave-Trade-Terrible-Reality]
+  <+ <Woldfolk-Testimony>
+
+[Fugitive-Slave-Law-Tyranny]
+  <+ <FSL-Implicates-Nation>
+    <+ [Slavery-Nationalized]
+    <+ [Mercy-A-Crime]
+
+// No outgoing edge yet: its natural target, the national indictment of
+// THE PRESENT, is outside the slice-1 map scope (see the gist's comment).
+<Internal-Trade-Double-Standard>
+  <+ [Trade-Prosperous]
+  <+ [Selective-Condemnation]
+
+# Religious Liberty
+
+[FSL-Religious-Liberty]
+  <+ <FSL-No-Other-Nation>
+
+<Church-Form-Not-Principle>
+  <+ [Church-Silence-FSL]
+  <+ [Churches-Would-So-Regard]
+  <+ [Worship-A-Curse]
+
+[Religion-Empty-Ceremony]
+  <+ <Ceremony-Counterfactual>
+
+// Isolated (R1, RFC 0003 Decision 2): scriptural-condemnation corroboration
+// (child span of A-church-form-not-principle) — not claim entailment and not
+// a premise of <Church-Form-Not-Principle>, so no groundable edge.
+[Bible-Hypocrites]
+
+# The Church Responsible
+
+// <Church-Bulwark> opens the section (corpus 144); its child span
+// C-church-takes-sides is its own conclusion (intra-span), so it carries no
+// map edge — see its gist comment.
+<Church-Bulwark>
+
+// R1 (RFC 0003, Decision 3; decision (a) superseded): the annotated attack is
+// withdrawn — corpus 156 is a scope qualification of this indictment, not an
+// attack on its truth; [Church-Mass-Not-All] carries the qualification.
+// Decision (b) (RFC 0003): the annotated cross-section support is kept —
+// corpus 160: a hostile position towards the anti-slavery movement is taking
+// sides with the oppressors. The edge is drawn at this pivot claim.
+[Church-Takes-Sides]
+  <+ <Welcome-Infidelity>
+  <+ <Do-Not-Spare-Church>
+  <+ <English-Church-Contrast>
+
+// <Welcome-Infidelity>'s intermediate conclusion (the "All this we affirm"
+// verdict within its span, corpus 146); no annotated relation, no map edge.
+[Popular-Church-Abomination]
+
+// R1 (RFC 0003): the section's central argument is mapped as
+// <Superlative-Guilt-Inference> (reconstruction superlative-guilt.argdown).
+// Premise (1) [Church-Takes-Sides] carries no edge: no annotated relation
+// runs from it into this verdict.
+[Superlative-Guilt]
+  <+ <Superlative-Guilt-Inference>
+    <+ [Sin-Of-Omission]
+    <+ [Church-Sustains-Slavery]
+      <+ <Barnes-Authority>
+  <+ <Withheld-Powers>
+
+// <Church-Exceptions>'s own conclusion (the scope qualification within its
+// span, corpus 156); no annotated relation, no map edge — documented
+// unlinked node (R1, RFC 0003 Decision 3).
+[Church-Mass-Not-All]
+
+# Religion in England and America
+
+// Decisions (b)–(d) are recorded in RFC 0003 (with the evidence):
+// (d) no bridge edges from this section's material to the slice-1 claims
+// ([Religion-Empty-Ceremony], [Worship-A-Curse]) — the text draws no
+// inference between the sections, and none is forced;
+// (b) <English-Church-Contrast> supports [Church-Takes-Sides] in "The Church
+// Responsible" (annotated cross-section relation), so its edge is drawn
+// there.
+<English-Church-Contrast>
+
+[Flagrant-Inconsistency]
+
+[Slavery-Brands-Sham]
+  <+ <National-Inconsistency>
+
+// Child span C-slavery-brands-sham is its own conclusion (intra-span); see
+// the gist comment.
+<National-Verdict>
+

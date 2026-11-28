@@ -1,0 +1,93 @@
+/*
+  Logical reconstruction: <Superlative-Guilt-Inference>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in
+  map.argdown, which carries the argument node of the same title, cross-linked
+  via annotation_ids A-superlative-guilt-inference.
+
+  R1 restructuring milestone (M5-gate review, highest-priority consolidation
+  item): one argument for the superlative-guilt inference, the section's
+  central argument (synopsis F). Corpus 148 states the verdict; 150-152 give
+  its grounds. The commission half of the verdict rests on the section's
+  opening (source line 144); the ability claim rests on Barnes's declaration
+  (source line 150, reused as [Church-Sustains-Slavery] — the conclusion of
+  <Barnes-Authority>, which stays a separate, unreconstructed map argument);
+  the omission framing (source line 150, [Sin-Of-Omission]) specifies what the
+  church withholds, read together with 152. The withheld-powers conditional
+  and its "most awful responsibility" verdict (source line 152) stay with
+  <Withheld-Powers> (annotated argument, unreconstructed): only the fact
+  "that they do not do this" is used here, inside implicit premise (8).
+
+  Grain/symmetry decision: <Barnes-Authority> and <Withheld-Powers> remain
+  separate arguments per the annotations, their conclusions feeding the claim
+  nodes; this file takes the claims themselves as premises. Since R1 (RFC
+  0003): the annotated relations C-sin-of-omission supports
+  A-superlative-guilt-inference and C-church-sustains-slavery supports
+  A-superlative-guilt-inference are retargeted to the argument item (yml
+  173, 184); the map edges [Sin-Of-Omission] <+ <Superlative-Guilt-Inference>
+  and [Church-Sustains-Slavery] <+ <Superlative-Guilt-Inference> are retargeted
+  claim-to-argument premise edges (map 562-564). Both claims occur here as
+  premises, [Superlative-Guilt] as the conclusion; the conclusion edge
+  <Superlative-Guilt-Inference> <+ [Superlative-Guilt] grounds by statement
+  identity.
+
+  Premises (1), (4), (7) reuse map claims verbatim (C-church-takes-sides,
+  C-church-sustains-slavery, C-sin-of-omission); conclusion (12) is
+  [Superlative-Guilt] (C-superlative-guilt, source line 148) verbatim.
+
+  Attributed implicit premises:
+  - (2) the guilt-for-complicity bridge: a church that takes sides with the
+    slave's oppressors and upholds slavery is guilty when viewed in
+    connection with what it is doing to uphold it. The evaluative standard is
+    Douglass's own throughout (the verdict wording of 148, "awful
+    responsibility" of 152); "bulwark ... shield" are 144's words.
+  - (5) the ability bridge: the general principle under which Barnes's
+    conditional yields the ability claim — an institution whose internal
+    sustaining is the system's only sustaining can abolish the system by
+    withdrawing that support. Load-bearing; flagged.
+  - (8) the specification of the omission: 150 says the sin is of omission
+    as well as of commission but not what the omission is; 152 names it ("Let
+    the religious press, the pulpit ... array their immense powers against
+    slavery and slave-holding ... and that they do not do this"). The
+    conditional and the "most awful responsibility" verdict of 152 are NOT
+    taken over: they belong to <Withheld-Powers>.
+  - (10) the superlative bridge — designated stress point. SALIENT GAP,
+    flagged not closed (as in fsl-implicates-nation for its superlative): the
+    argument establishes guilt aggravated beyond mere commission; that the
+    degree is the highest ("superlatively guilty") is Douglass's own
+    evaluative assertion, echoed in the withheld-powers span ("the most awful
+    responsibility of which the mind can conceive", 152), which belongs to
+    <Withheld-Powers>. STATUS (M7): 152's ranking premise is now CARRIED in
+    <Withheld-Powers>'s premise (5) (withheld-powers.argdown, "RANKING
+    PREMISE" note) — the gap is anchored there. Still EXHIBITED, not closed:
+    within this reconstruction the degree remains Douglass's evaluative
+    assertion; a later pass must either weaken the claim or accept the
+    assertion as the author's evaluative standard.
+
+  Intermediate conclusions: (3) is the verdict's first half, derived from the
+  section's opening; (6) the ability claim; (9) the omission-withholding;
+  (11) the verdict's second half. (12) conjoins the halves.
+
+  Deixis: "the church of this country" ([Church-Takes-Sides]) = "the American
+  church" (148); the pronoun "it" of the [Sin-Of-Omission] span resolves to
+  the American church (map note at that claim).
+*/
+
+<Superlative-Guilt-Inference> {implicit_premises: [2,5,8,10]}
+
+(1) [Church-Takes-Sides]  // source line 144
+(2) A church that actually takes sides with the oppressors of the slave — that has made itself the bulwark of American slavery and the shield of American slave-hunters — is guilty when viewed in connection with what it is doing to uphold slavery.  // implicit premise
+-- {"from": [1,2], "scheme": "subsumption of the church's conduct under the standard of guilt for complicity"} --
+(3) The American church is guilty, when viewed in connection with what it is doing to uphold slavery.  // intermediate conclusion — source line 148 (the verdict's first half, stated there)
+(4) [Church-Sustains-Slavery]  // source line 150
+(5) A system which, were it not sustained in an institution, no power outside that institution could sustain an hour, is within that institution's power to abolish: by withdrawing the sustaining support it gives, the institution would leave the system without any sustenance.  // implicit premise
+-- {"from": [4,5], "scheme": "conditional analysis of the ability claim"} --
+(6) The American church has the ability to abolish slavery.  // intermediate conclusion
+(7) [Sin-Of-Omission]  // source line 150
+(8) The sin of omission of which the American church is guilty, in connection with slavery, is its failure to array against slavery and slave-holding the immense powers it wields — the religious press, the pulpit, the Sunday school, the conference meeting, the great ecclesiastical, missionary, Bible and tract associations of the land — the withholding of its ability to abolish slavery.  // implicit premise
+-- {"from": [6,7,8], "scheme": "specification of the omission"} --
+(9) The American church withholds the ability to abolish slavery that it has: this withholding is a sin of omission, and its sin is one of omission as well as of commission.  // intermediate conclusion
+(10) A wrongdoer that commits a wrong and withholds the power to abolish that wrong is superlatively guilty of the wrong when viewed in connection with its ability to abolish it: guilt for the commission is aggravated by the guilt of the omitted remedy into guilt in the highest degree.  // implicit premise
+-- {"from": [3,9,10], "scheme": "subsumption of the church's omission under the principle of aggravated guilt"} --
+(11) The American church is superlatively guilty when viewed in connection with its ability to abolish slavery.  // intermediate conclusion — source line 148 (the verdict's second half, stated there)
+-- {"from": [3,11], "scheme": "conjunction of the two halves of the verdict"} --
+(12) [Superlative-Guilt]  // source line 148

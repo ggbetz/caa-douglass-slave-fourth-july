@@ -1,0 +1,73 @@
+/*
+  Logical reconstruction: <FSL-No-Other-Nation>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in
+  map.argdown, which carries the argument node of the same title, cross-linked
+  via annotation_ids A-fugitive-slave-law-tyranny (yml 77-85).
+
+  M7 reconstruction. The annotated relation A-fugitive-slave-law-tyranny
+  supports C-fsl-christian-liberty (yml 80), mirrored as the map edge
+  [FSL-Religious-Liberty] <+ <FSL-No-Other-Nation> (map 498-499); the
+  conclusion (5) is [FSL-Religious-Liberty] (C-fsl-christian-liberty, source
+  line 138) verbatim, so the edge grounds by statement identity.
+
+  DECISION (ratified, plan.md:42) — carry whole: [Fugitive-Slave-Law-Tyranny]
+  (C-fsl-stands-alone, source line 134) enters as premise (1), the
+  one-sentence verdict bundle carried whole; there is no textual warrant for
+  splitting it into a catalogue plus a superlative.
+
+  Continuity with <FSL-Implicates-Nation>: that reconstruction deliberately
+  left the superlative "stands alone in the annals of tyrannical
+  legislation" unentailed (its SALIENT GAP, flagged not closed); the support
+  for the superlative lives HERE — premise (2) supplies the span's own
+  national-comparative warrant for "stands alone" (no other nation on the
+  globe), so the gap is anchored to this file's premise (2), not closed.
+
+  Premise (2) — exact reading of the span (source line 134): the comparative
+  material is the brass-and-baseness uniqueness ("I doubt if there be
+  another nation on the globe, having the brass and the baseness to put such
+  a law on the statute-book") plus the standing offer to confront any
+  disbeliever. The offer does no inferential work — it is a rhetorical
+  confidence display, carried for traceability with the annotated span and
+  the gist ("a standing offer remaining to confront any disbeliever");
+  exhibited, not hidden. The "I doubt if" hedge is recast as the committed
+  claim, as with [FSL-Religious-Liberty]'s "I take" (map 93-95).
+
+  Premise (3) is drawn from the adjacent spans (source lines 140 and 132),
+  licensed by the backlog decision (plan.md:42, 49): the bridge needs what
+  the law does to religion — "a law which robs religion of its chief
+  significance, and makes it utterly worthless to a world lying in
+  wickedness" (140, deixis: "a law" = the Fugitive Slave Law, cf. map note
+  at [Church-Silence-FSL]) — and its deistic grounding, "makes mercy to
+  them, a crime" and "the right of the hunter to his prey stands superior
+  to ... all rights in this republic, the rights of God included!" (132).
+
+  Attributed implicit premise (4) — the long-standing backlog bridge
+  (plan.md:42, 49): stands alone in tyranny + robs religion of its chief
+  significance → one of the grossest infringements of Christian Liberty.
+  License: Christian Liberty is the Christian's liberty to worship God
+  according to the dictates of conscience and to obey His law of mercy (140:
+  "the right to worship God according to the dictates of their own
+  consciences"; 132: "the rights of God included!", "makes mercy to them, a
+  crime"); a law that robs religion of precisely this chief significance —
+  making obedience to God's law of mercy a crime — infringes that liberty,
+  and one whose tyranny stands alone in the annals of legislation infringes
+  it in the grossest degree. The evaluative material is the passage's own
+  (138, 140, 132); the bridge premise itself is Douglass's, unstated.
+
+  WEAKNESS EXHIBITED, not closed (critic-pass A3): the text asserts the
+  infringement verdict (138, "I take this law to be ...") and asserts the
+  tyranny superlative (134), but never states the inferential link between
+  them; premise (4) is the reconstructed evaluative bridge, not a quotation.
+  If the verdict is held to need its bridge stated in the text, the nearest
+  statement is 140's description of the law ("robs religion of its chief
+  significance"), licensed there — the argument rests on an attribution.
+*/
+
+<FSL-No-Other-Nation> {implicit_premises: [4]}
+
+(1) [Fugitive-Slave-Law-Tyranny]  // source line 134 — carried whole (ratified decision)
+(2) No other nation on the globe has the brass and the baseness to put such a law on the statute-book — the Fugitive Slave Law is without international parallel; and Douglass stands ready to confront, at any suitable time and place, any man who thinks differently and feels able to disprove his statements.  // source line 134; the confrontation offer is rhetorical, no inferential work
+(3) The Fugitive Slave Law robs religion of its chief significance, and makes it utterly worthless to a world lying in wickedness: it makes mercy to the slave a crime and bribes the judge who tries him, and the right of the slave-hunter to his prey stands superior to all rights in the republic, the rights of God included.  // source line 140 (relative clause on "a law"), 132 ("makes mercy to them, a crime"; "the rights of God included")
+(4) A law that stands alone in the annals of tyrannical legislation — such that no other nation on the globe has the brass and the baseness to put it on the statute-book — and that robs religion of its chief significance, making it worthless to a world lying in wickedness by placing the slave-hunter's right of prey above the rights of God, is one of the grossest infringements of Christian Liberty: Christian Liberty is the Christian's liberty to worship God according to the dictates of conscience and to obey His law of mercy, and a law which outdoes every other nation in tyranny while making obedience to that law a crime outrages it in the grossest degree.  // implicit premise — the backlog bridge; license in header
+-- {"from": [1,2,3,4], "scheme": "subsumption of the law under the standard of infringements of Christian Liberty"} --
+(5) [FSL-Religious-Liberty]  // source line 138

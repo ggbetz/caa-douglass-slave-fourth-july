@@ -1,0 +1,172 @@
+/*
+  Logical reconstruction: <Church-Form-Not-Principle>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Fine-scale reconstruction with SMT-LIB formalization. Premise (5) is the
+  designated stress-test target: the formalization exhibits it as the only
+  bridge from the accusation (4) to the diagnosis (6); its contestability is
+  flagged, not closed.
+
+  Reading: the argument spans the whole passage (source lines 138-140, claims
+  [Religion-Empty-Ceremony], [Worship-A-Curse], [Bible-Hypocrites] inside the
+  span), so the modus-tollens core lands on [Religion-Empty-Ceremony] as an
+  intermediate conclusion and the passage's upshot — the applied curse verdict —
+  is the final conclusion.
+
+  R1 reroute (M5-gate review, accepted major revision): the verdict claim
+  [Worship-A-Curse] (10) is textually asserted with its own condition baked
+  into its content ("A worship that can be conducted by persons who refuse
+  to give shelter ... is a curse, not a blessing to mankind", line 140), so
+  the applied verdict (11) follows by universal instantiation from (9) and
+  (10). The scriptural address [Bible-Hypocrites] (source line 140, map claim
+  C-bible-hypocrites) does not feed the verdict: it is additional scriptural
+  condemnation of the same persons (deixis below), not the inferential route
+  to the verdict, so it is not a premise here. Weaknesses of the textual
+  argument are exhibited, not fixed (work/spec.md, Accuracy of
+  Reconstructions). Consequence: the map edge [Bible-Hypocrites] +>
+  <Church-Form-Not-Principle> loses its grounding (statement identity via the
+  old premise); the annotated relation C-bible-hypocrites supports
+  A-church-form-not-principle is to be revised with the map (routed to the
+  project-manager, R1).
+
+  Premises (1), (2), (10) reuse map claims verbatim (C-churches-would-regard,
+  C-church-silence-fsl, C-worship-curse); (7) is stated in the span (source
+  line 140). (6) reuses [Religion-Empty-Ceremony],
+  which the mapper recast from the span's meta-level "The fact that ...
+  implies ..." sentence to the operative diagnosis, so it is no longer a
+  verbatim span quote.
+
+  Attributed implicit premises:
+  - (3) the silence bridge: the churches and ministers of our country, utterly
+    silent in respect to the law, do not so regard it — do not esteem it as a
+    declaration of war against religious liberty, one of the grossest
+    infringements of Christian Liberty. License: the formalization of the
+    modus-tollens core requires that (1) and (2) yield (4) only if "utterly
+    silent in respect to" is bridged to the contrary of "so regard it" (so
+    regard = publicly esteem); RFC 0001 reading (i) and the deixis gloss below.
+  - (5) the blind/indifferent-to-ceremony-regard bridge: the compressed content
+    of the "implies" sentence at line 140. Most contestable premise; designated
+    stress-test target — its contestability is flagged, not closed. M7 charity
+    pass (MR7, critic-pass A2): (5) is INSTANCE-LEVEL — the text asserts the
+    implication only for the church of our country ("The fact that the church
+    of our country ... implies that that church regards religion simply as a
+    form of worship", 140), so the earlier universal reading (∀x: blind or
+    indifferent → ceremony-only) is declined as beyond the text. Residual
+    strengthening, exhibited not closed: the text's implication runs from the
+    church's failing to esteem the law (not-regard) to the ceremony diagnosis;
+    (5) composes it with the explanation-reading of 138, on which blind or
+    wicked indifference to the law is the state of failing to so regard it.
+  - (8) the compatibility bridge from the diagnosis to the mercy-refusal arc:
+    religion regarded simply as a form of worship, an empty ceremony, and
+    valuing sacrifice above mercy, does not require active benevolence — the
+    giving of shelter, bread and clothing — and does not conflict with enjoining
+    obedience to a law forbidding these acts, so the worship of such a church
+    can be conducted by persons who refuse these acts of mercy and enjoin
+    obedience to the law forbidding them (the span's closing clause, line 140).
+
+  Intermediate conclusions: (4) is the never-asserted middle step "the churches
+  ARE stupidly blind or wickedly indifferent": obtained by modus tollens from
+  (1)-(3); the accusation is asserted outright in THE CHURCH RESPONSIBLE
+  ("the church of this country is not only indifferent to the wrongs of the
+  slave", line 144), so the commitment is attributable to Douglass. (9) is the
+  application step (implicit in the span). Conclusion (11) is an
+  attributed implicit conclusion (the application to the church of our
+  country); echoed in THE CHURCH RESPONSIBLE ("we pronounce to be an
+  abomination in the sight of God", line 146).
+
+  Deixis: "so regard it" (in [Churches-Would-So-Regard]) = esteem the Fugitive
+  Slave Law as one of the grossest infringements of Christian Liberty (the
+  antecedent at line 138, [FSL-Religious-Liberty]) — read as public esteem, so
+  that silence contrasts with it; "all such persons" (in [Bible-Hypocrites]) =
+  persons whose worship can be conducted while refusing the acts of mercy and
+  enjoining obedience to the law forbidding them (the antecedent in
+  [Worship-A-Curse]).
+
+  Formalization notes:
+  - Formulas encode each statement's operative content; rhetorical framing
+    (the thanking-God clause of (2)) and descriptive relative clauses ("which
+    robs religion of its chief significance", "which forbids these acts of
+    mercy") are carried by the declaration glosses, not by separate predicates.
+  - The hedge "(with fractional exceptions)" of [Religion-Empty-Ceremony] is
+    carried by the gloss of the constant `ch`.
+  - Existential scope: (8) generates the witness inside its consequent, so the
+    final instantiation (9)+(12)->(13) works from a single witness; no
+    two-existential scope bug.
+
+  Grain note: a split after [Worship-A-Curse] (12) into a general-verdict part
+  and an application part is declined: the annotation marks one argument span,
+  and the split would leave the diagnosis branch's intermediate conclusion (9)
+  unused within part 1 (Maxim 19). [Worship-A-Curse] is a premise here; its
+  former map isolation was resolved by the R1 premise edge
+  [Worship-A-Curse] +> <Church-Form-Not-Principle>, grounded by statement
+  identity.
+*/
+
+<Church-Form-Not-Principle> {implicit_premises: [3,5,8]}
+
+(1) [Churches-Would-So-Regard]  // source line 138
+{
+  formula: "(=> (not (BlindOrIndifferent ch)) (RegardFSL ch))"
+  declarations:
+    "(declare-sort Church)": "churches (with their ministers)"
+    "(declare-const ch Church)": "the church(es) and ministers of our country — the church of our country, with fractional exceptions"
+    "(declare-fun BlindOrIndifferent (Church) Bool)": "is stupidly blind, or most wickedly indifferent, with respect to the Fugitive Slave Law, the law which robs religion of its chief significance"
+    "(declare-fun RegardFSL (Church) Bool)": "so regards the Fugitive Slave Law — esteems it as a declaration of war against religious liberty, one of the grossest infringements of Christian Liberty"
+}
+(2) [Church-Silence-FSL]  // source line 140
+{
+  formula: "(SilentRegarding ch)"
+  declarations:
+    "(declare-fun SilentRegarding (Church) Bool)": "is utterly silent in respect to the Fugitive Slave Law"
+}
+(3) The churches and ministers of our country, utterly silent in respect to the Fugitive Slave Law, do not so regard it — do not esteem it as a declaration of war against religious liberty, one of the grossest infringements of Christian Liberty.  // implicit premise
+{
+  formula: "(=> (SilentRegarding ch) (not (RegardFSL ch)))"
+}
+-- {"from": [1,2,3], "scheme": "modus tollens"} --
+(4) The churches and ministers of our country are stupidly blind, or most wickedly indifferent, with respect to the Fugitive Slave Law, which robs religion of its chief significance.  // implicit premise
+{
+  formula: "(BlindOrIndifferent ch)"
+}
+(5) If the church of our country is stupidly blind, or most wickedly indifferent, to the Fugitive Slave Law, the law which robs religion of its chief significance, then it regards religion simply as a form of worship, an empty ceremony, and not a vital principle, requiring active benevolence, justice, love and good will towards man.  // implicit premise — instance-level (MR7; the text's own implication, 140; universal reading declined, see header)
+{
+  formula: "(=> (BlindOrIndifferent ch) (CeremonyOnly ch))"
+  declarations:
+    "(declare-fun CeremonyOnly (Church) Bool)": "regards religion simply as a form of worship, an empty ceremony, and not a vital principle requiring active benevolence, justice, love and good will towards man"
+}
+-- {"from": [4,5], "scheme": "modus ponens"} --
+(6) [Religion-Empty-Ceremony]  // source line 140
+{
+  formula: "(CeremonyOnly ch)"
+}
+(7) That church esteems sacrifice above mercy; psalm-singing above right doing; solemn meetings above practical righteousness.  // source line 140
+{
+  formula: "(EsteemsCeremonyAboveRightDoing ch)"
+  declarations:
+    "(declare-fun EsteemsCeremonyAboveRightDoing (Church) Bool)": "esteems sacrifice above mercy, psalm-singing above right doing, solemn meetings above practical righteousness"
+}
+(8) Religion regarded simply as a form of worship, an empty ceremony, and valued in sacrifice above mercy, does not require active benevolence — the giving of shelter, bread and clothing — and does not conflict with enjoining obedience to a law forbidding these acts; so the worship of such a church can be conducted by persons who refuse these acts of mercy and enjoin obedience to the law forbidding them.  // implicit premise
+{
+  formula: "(forall ((x Church)) (=> (and (CeremonyOnly x) (EsteemsCeremonyAboveRightDoing x)) (exists ((p Person)) (and (ConductableBy p (worshipOf x)) (RefusesMercyAndEnjoins p)))))"
+  declarations:
+    "(declare-sort Worship)": "worships"
+    "(declare-sort Person)": "persons (worshippers)"
+    "(declare-fun worshipOf (Church) Worship)": "the worship of a church"
+    "(declare-fun ConductableBy (Person Worship) Bool)": "the worship can be conducted by the person"
+    "(declare-fun RefusesMercyAndEnjoins (Person) Bool)": "refuses to give shelter to the houseless, bread to the hungry, clothing to the naked, and enjoins obedience to the Fugitive Slave Law, which forbids these acts of mercy"
+}
+-- {"from": [6,7,8], "scheme": "application of the diagnosis"} --
+(9) The worship of the church of our country can be conducted by persons who refuse to give shelter to the houseless, to give bread to the hungry, clothing to the naked, and who enjoin obedience to the Fugitive Slave Law, which forbids these acts of mercy.  // implicit premise
+{
+  formula: "(exists ((p Person)) (and (ConductableBy p (worshipOf ch)) (RefusesMercyAndEnjoins p)))"
+}
+(10) [Worship-A-Curse]  // source line 140
+{
+  formula: "(forall ((w Worship) (p Person)) (=> (and (ConductableBy p w) (RefusesMercyAndEnjoins p)) (Curse w)))"
+  declarations:
+    "(declare-fun Curse (Worship) Bool)": "is a curse, not a blessing, to mankind"
+}
+-- {"from": [9,10], "scheme": "universal instantiation"} --
+(11) The worship of the church of our country is a curse, not a blessing to mankind.  // implicit conclusion
+{
+  formula: "(Curse (worshipOf ch))"
+}

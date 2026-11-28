@@ -1,0 +1,73 @@
+/*
+  Logical reconstruction: <Withheld-Powers>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in
+  map.argdown, which carries the argument node of the same title, cross-linked
+  via annotation_ids A-withheld-powers.
+
+  M7 (M6-gate review gap list): first reconstruction. The annotated relation
+  A-withheld-powers supports C-superlative-guilt (yml 189), mirrored as
+  <Withheld-Powers> +> [Superlative-Guilt]; the conclusion (8) is
+  [Superlative-Guilt] (C-superlative-guilt, source line 148) verbatim, so the
+  map edge grounds by statement identity and relations-unchecked drops.
+
+  DECISION 1 — conclusion, not premise routing: the span is reconstructed with
+  the verdict as its conclusion. This creates a second reconstruction
+  concluding the same claim as <Superlative-Guilt-Inference> — that is the
+  annotated structure (parallel supporters of the verdict; the text stages
+  two independent routes to it). <Superlative-Guilt-Inference> reaches the
+  verdict through the commission indictment, Barnes's ability claim and the
+  omission specification; <Withheld-Powers> reaches it through the
+  withheld-powers conditional of 152 alone.
+
+  DECISION 2 — where the commission half comes from: because the verdict is a
+  conjunction, its first half ("guilty when viewed in connection with what it
+  is doing to uphold slavery") enters as premise (7). It is stated at 148 and
+  argued from the section's opening indictment (144, the [Church-Takes-Sides]
+  material); it is not re-argued here — the alternative, taking
+  [Church-Takes-Sides] plus a complicity bridge as premises, would duplicate
+  <Superlative-Guilt-Inference> premises (1)-(3) and collapse the two routes
+  into near-duplicates. WEAKNESS EXHIBITED, not closed (work/spec.md,
+  Accuracy of Reconstructions): the two routes share the commission half, so
+  the independence of <Withheld-Powers> lies in its superlative grounds
+  (1)-(6). If full independence of the routes is demanded, premise (7) must be
+  re-derived from the indictment — flagged for review.
+
+  RANKING PREMISE (anchoring the M6-gate critic's flagged gap (10) of
+  <Superlative-Guilt-Inference>): the superlative degree is carried HERE, in
+  premise (5) — the ranking standard "the most awful responsibility of which
+  the mind can conceive" is the span's own wording (152: "that they do not do
+  this involves them in the most awful responsibility of which the mind can
+  conceive"). <Superlative-Guilt-Inference>'s flagged salient gap (10) — that
+  the degree is the highest — is anchored to this premise: the ranking
+  premise of the superlative verdict lives in this file. WEAKNESS EXHIBITED,
+  not closed: the standard is Douglass's own evaluative assertion — that
+  withholding the power to abolish a wrong incurs responsibility in the
+  highest conceivable degree is asserted (152), not argued. A later pass must
+  either weaken the verdict or accept the assertion as the author's
+  evaluative standard.
+
+  Deixis: "the land" and "they" of 152 are recast third person as the
+  American church and its agencies; the agencies (the religious press, the
+  pulpit, the Sunday school, the conference meeting, the great
+  ecclesiastical, missionary, Bible and tract associations) are treated as
+  the church's own organs, wielded as its immense powers — as in
+  superlative-guilt.argdown premise (8), which cites 152 for the same list.
+
+  The span's omission framing ("involves them in the most awful
+  responsibility") is about the non-arraying alone; [Sin-Of-Omission] (150) is
+  not a premise here — it belongs to <Superlative-Guilt-Inference> (7)-(9).
+*/
+
+<Withheld-Powers> {implicit_premises: [3,5]}
+
+(1) If the American church arrayed its immense powers — the religious press, the pulpit, the Sunday school, the conference meeting and the great ecclesiastical, missionary, Bible and tract associations of the land — against slavery and slave-holding, the whole system of crime and blood would be scattered to the winds.  // source line 152
+(2) The American church does not array its immense powers against slavery and slave-holding: it withholds them.  // source line 152 ("that they do not do this")
+(3) An institution that could abolish a system by arraying its powers against it has the ability to abolish that system.  // implicit premise
+-- {"from": [1,3], "scheme": "conditional analysis of the ability claim"} --
+(4) The American church has the ability to abolish slavery: arraying its immense powers against slavery and slave-holding would scatter the whole system of crime and blood to the winds.  // intermediate conclusion
+(5) An institution that has the ability to abolish a system of crime and blood, and withholds the powers whose arraying would abolish it, is involved in the most awful responsibility of which the mind can conceive: its guilt is superlative when viewed in connection with its ability to abolish the system.  // implicit premise — the ranking premise; the span's own wording (source line 152)
+-- {"from": [2,4,5], "scheme": "subsumption of the withheld powers under the ranking standard of responsibility"} --
+(6) The American church is superlatively guilty when viewed in connection with its ability to abolish slavery.  // intermediate conclusion
+(7) The American church is guilty when viewed in connection with what it is doing to uphold slavery.  // source line 148 — the verdict's first half, stated there and argued from the section's opening indictment (source line 144); shared with <Superlative-Guilt-Inference> premises (1)-(3), not re-argued here
+-- {"from": [6,7], "scheme": "conjunction of the two halves of the verdict"} --
+(8) [Superlative-Guilt]  // source line 148

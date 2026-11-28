@@ -11,3 +11,10 @@ owner: reconstructor
 */
 
 @include(map.argdown)
+@include(arguments/internal-trade-double-standard.argdown)
+@include(arguments/fsl-implicates-nation.argdown)
+@include(arguments/fsl-no-other-nation.argdown)
+@include(arguments/church-form-not-principle.argdown)
+@include(arguments/superlative-guilt.argdown)
+@include(arguments/english-church-contrast.argdown)
+@include(arguments/withheld-powers.argdown)

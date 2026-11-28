@@ -25,7 +25,7 @@ A comprehensive argumentation analysis of Frederick Douglass's oration **"What t
 
 [![Argument map of "What to the Slave Is the Fourth of July?"](docs/assets/argument-map.png)](docs/assets/argument-map.png)
 
-*Argument map rendered from [`work/reconstructions/map.argdown`](work/reconstructions/map.argdown) alone, not merged with the reconstructions in `main.argdown`. Dark nodes are arguments, white nodes claims; green arrows are supports (the map has no attacks). Click to enlarge.*
+*Argument map rendered with `just map-export` from the merged Argdown model ([`work/reconstructions/main.argdown`](work/reconstructions/main.argdown): the map in [`map.argdown`](work/reconstructions/map.argdown) plus the reconstructions it includes), so it also shows edges derived from the reconstructions' premises and conclusions. Dark nodes are arguments, white nodes claims; green arrows are supports (the map has no attacks). Click to enlarge.*
 
 **Licence note.** The oration (first published 1852) is in the public domain; the corpus text is not covered by this repository's AGPL-3.0 licence.
 

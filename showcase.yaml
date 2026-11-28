@@ -1,0 +1,14 @@
+# Showcase metadata (RFC 0015 §3).
+title: Frederick Douglass, "What to the Slave Is the Fourth of July?"
+summary: >-
+  Exegetic annotation, argument map and reconstruction of Frederick Douglass's
+  1852 Rochester oration, focused on its indictment of the internal slave trade,
+  the Fugitive Slave Law and the American church's complicity in slavery.
+topics: [abolitionism, slavery, political rhetoric, religion and politics]
+language: en
+authors: [{ name: Gregor Betz, role: principal }]
+license: CC-BY-4.0
+corpus:
+  douglass_what-to-the-slave-is-the-fourth-july.md:
+    citation: 'Douglass, Frederick. "Oration, Delivered in Corinthian Hall, Rochester, July 5th, 1852". Rochester: Lee, Mann & Co., 1852.'
+    url: https://en.wikisource.org/wiki/What_to_the_Slave_Is_the_Fourth_of_July%3F

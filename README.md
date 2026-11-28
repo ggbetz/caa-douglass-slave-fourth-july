@@ -2,7 +2,7 @@
 
 <img src="docs/assets/logo.png" alt="Argunauts logo" width="120"/>
 
-# Argunauts: [YOUR_PROJECT_TITLE]
+# Argunauts: Frederick Douglass, "What to the Slave Is the Fourth of July?"
 
 [![ci](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
@@ -10,6 +10,28 @@
 [![Built with argunauts-starter](https://img.shields.io/badge/built%20with-argunauts--starter-6f42c1)](https://github.com/debatelab/argunauts-starter)
 
 </div>
+
+## About this repository
+
+A comprehensive argumentation analysis of Frederick Douglass's oration **"What to the Slave Is the Fourth of July?"** (1852), produced with the [argunauts-starter template](https://github.com/debatelab/argunauts-starter).
+
+**Source.** [`corpus/douglass_what-to-the-slave-is-the-fourth-july.md`](corpus/douglass_what-to-the-slave-is-the-fourth-july.md): the full text of the oration (about 10,500 words: an untitled opening part followed by the sections THE PRESENT, THE INTERNAL SLAVE TRADE, RELIGIOUS LIBERTY, THE CHURCH RESPONSIBLE, RELIGION IN ENGLAND AND RELIGION IN AMERICA and THE CONSTITUTION), as delivered on July 5, 1852 in Corinthian Hall, Rochester, New York, and published the same year as the pamphlet *Oration, Delivered in Corinthian Hall, Rochester*. <!-- TODO: add source link for the corpus text -->
+
+**What's in the oration.** Invited to give a Fourth of July address, Douglass turns the occasion against his audience: "This Fourth July is yours, not mine. You may rejoice, I must mourn." He refuses to argue that the slave is a man or that slavery is wrong — points he holds to be already conceded by the slave codes and by every listener's conscience — and answers instead with "scorching irony." He exposes the hypocrisy of a nation that condemns the foreign slave trade as piracy while tolerating the internal slave trade, indicts the American churches for siding with the Fugitive Slave Law and tithing "mint, anise and cummin" while neglecting "the weightier matters of the law", contrasts them with the anti-slavery religion of England, and closes by arguing that the Constitution, rightly read, is "a Glorious Liberty Document." The text is a rhetorical oration, not a treatise: much of its argument is carried by irony, rhetorical questions and denunciation, so the agents have to make explicit what Douglass leaves implicit without putting words in his mouth.
+
+**Setup.** The *exegetic* profile in [`work/spec.md`](work/spec.md), tailored in onboarding ([project charter](work/rfcs/0000-project-charter.md)): arguments and claims are annotated, mapped and reconstructed only in the four central sections THE INTERNAL SLAVE TRADE, RELIGIOUS LIBERTY, THE CHURCH RESPONSIBLE and RELIGION IN ENGLAND AND RELIGION IN AMERICA; THE PRESENT and THE CONSTITUTION are covered by section title and summary only. Model configuration in `models.local.yaml` (gitignored). Results go to [`work/`](work/) as described under [Check the results](#7-check-the-results) below.
+
+**Results.** [TODO: status, e.g. "Complete: `just all-validate` passes (N checks, 0 errors) and all milestones M0–MN in [`work/plan.md`](work/plan.md) are closed."] [TODO: annotation stats — sections, spans (arguments, claims), coverage of the text.] [TODO: argument map — number of arguments and claims; main component and how it organizes Douglass's case.] [TODO: reconstructions — how many arguments are reconstructed; which are formalized and checked with Z3.] [TODO: RFCs recording interpretive decisions, with links.] [TODO: run — sessions, duration, model/provider; logs in [`runs/`](runs/).] [TODO: known weaknesses.]
+
+<!-- TODO: render the argument map to docs/assets/argument-map.png and uncomment
+[![Argument map of "What to the Slave Is the Fourth of July?"](docs/assets/argument-map.png)](docs/assets/argument-map.png)
+
+*Argument map rendered from [`work/reconstructions/map.argdown`](work/reconstructions/map.argdown) alone, not merged with the reconstructions in `main.argdown`. Dark nodes are arguments, white nodes claims; green arrows are supports, red arrows attacks. Click to enlarge.*
+-->
+
+**Licence note.** The oration (first published 1852) is in the public domain; the corpus text is not covered by this repository's AGPL-3.0 licence.
+
+---
 
 > [!WARNING]
 > Early development.

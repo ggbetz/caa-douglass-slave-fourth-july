@@ -1,8 +1,8 @@
 ---
 title: Reconstruction Requirements Specification (RRS)
-subtitle: "Project: <PROJECT_TITLE>"
+subtitle: "Project: Exegetic CAA of Douglass, What to the Slave Is the Fourth of July? (1852)"
 owner: governance-steward
-profile: systematic
+profile: exegetic
 formalize: selected  # selected | all — see "Normative Rationality Standard"
 approve_breaking_changes: false  # true: breaking changes wait for principal approval (set by the principal only)
 screening: {enabled: true}  # screens run in review via just all-screen (RFC 0012)
@@ -99,28 +99,28 @@ framework remain onboarding-immutable. -->
 
 ## Goals and Rationale
 
-This project aims to create a systematically plausible and fruitful CAA of the primary corpus and shall include
+This project aims to create an exegetically insightful and hermeneutically faithful CAA of the primary corpus and shall include
 1. argumentative text annotations,
 2. a single, connected argument map, and
 3. logical reconstructions of the individual arguments.
 
-The overarching goals of this project are to understand:
-- What are the most important key questions discussed in the primary corpus?
-- What are the most plausible and interesting argumentative contributions to these issues?
+The overarching goal of this project is to closely understand and carefully trace the argumentation as developed in the primary corpus:
+- Which theses do the authors actually advance, and with which arguments?
+- How do the texts' argumentative moves relate to and engage with each other?
 
-The CAA shall be a suitable basis for further systematic investigations, facilitating
-- rational belief formation, 
-- critical assessment of widely held opinions, or 
-- future deliberation.
+The CAA shall be suited to serve as basis for
+- further in-depth interpretation of key texts from the corpus,
+- critical assessments of existing hermeneutic analyses, and
+- informing future scholarly and exegetic work about the authors of key primary texts.
 
 
 ## Normative Rationality Standard
 
 *Type of standard and primary focus*
-This project treats core arguments as aiming at deductively valid inferences in classical logic.
+This project treats core arguments as aiming at deductively valid inferences in classical logic, employed as an interpretive instrument: reconstruction makes the texts' inferential commitments explicit rather than repairing them.
 
 *Criterion for correctness of inference*
-An inference is considered correct if, after suitable reconstruction, the conclusion is a deductive consequence of the premises, and no premise is redundant.
+An inference is considered correct if, after suitable reconstruction, the conclusion is a deductive consequence of the premises, and no premise is redundant. Among reconstructions meeting this criterion, prefer the one best supported by textual evidence; do not strengthen an argument beyond what the text can support, and flag textually salient gaps (missing or implausible connecting premises) rather than silently closing them.
 
 *Formalization coverage* (front matter `formalize`, typed in `method/schemas/spec.cue`)
 `selected`: which arguments are formalized follows the scale and exactness requirements below; formalization checks apply to every argument that carries formulas and skip the others. (`all` would require every reconstructed argument to be fully formalized.)
@@ -128,10 +128,11 @@ An inference is considered correct if, after suitable reconstruction, the conclu
 
 ## Documentation
 
-Major, and only major, design decisions and refactoring steps shall be explicitly documented in RFCs to facilitate future revisions, covering, for example:
-- Initial identification and subsequent revisions of what are the central claims (and issues)
-- Choice of a specific interpretation of a central argument amongst plausible alternatives 
-- Hermeneutic and reconstructive decisions that introduce path dependencies and affect subsequent argumentative analyses
+Interpretive decisions shall be documented in RFCs more densely than in a systematic project, since path dependencies here are hermeneutic, covering, for example:
+- Initial identification and subsequent revisions of the central claims (and issues)
+- Every choice among competing plausible readings of a central argument, with the textual evidence for each reading
+- Attributions of implicit premises or conclusions to an author, with the passages that license the attribution
+- Decisions to depart from an author's own wording or argumentative order and affect subsequent argumentative analyses
 
 Minor decisions and deliberation may be documented in commit messages or left undocumented altogether.
 
@@ -152,45 +153,44 @@ update them accordingly.
 ## Scope Requirements
 
 *Scope of Annotations*
-- All primary texts shall be covered.
-- Arguments and claims are annotated as spans where they are mapped; the rest of the texts is covered by sections.
+- Only the sections THE INTERNAL SLAVE TRADE, RELIGIOUS LIBERTY, THE CHURCH RESPONSIBLE, and RELIGION IN ENGLAND AND RELIGION IN AMERICA of Douglass's "What to the Slave Is the Fourth of July?" (1852) shall be covered.
+- Arguments and claims are annotated as spans where they are mapped; the rest of these sections is covered by sections.
+- The sections outside the covered sections (THE PRESENT, THE CONSTITUTION) are covered by sections (title and summary) and carry no argument or claim spans.
 
 *Scope of Argument Map*
-- All arguments and claims directly or indirectly related to key issues and topics shall be mapped.
-- Argumentative material related to auxiliary topics may be omitted. 
+- All arguments and claims advanced in the covered sections shall be mapped, including auxiliary material where it is textually prominent.
+- Only argumentative material that is plainly incidental in the texts may be omitted.
 
 *Scope of Logical Reconstructions*
-- Main arguments in argument map are logically reconstructed.
-- Auxiliary arguments in map that are judged to be of minor relevance do not have to be reconstructed in standard form.
+- Arguments that are central in the covered sections (by the author's own emphasis) are logically reconstructed.
+- Peripheral arguments do not have to be reconstructed in standard form.
 
 
 ## Scale Requirements
 
 *Scale of Annotations*
-- Annotated argumentative sections shall usually cover extended passages (e.g. several paragraphs).
-- Multi-sentence passages that develop a line of reasoning may be annotated as a single argument span, rather than being split into separate claims or subarguments.
-- Support and attack between spans are annotated at the granularity of the map.
+- Annotations shall track the texts' own argumentative units: where a text distinguishes steps, the annotation distinguishes them; where a text develops one line of reasoning across a passage, a single span is used.
 
 *Scale of Argument Map*
-- The map aims at a fine-scale representation of the key claims and central arguments.
-- More coarse-scale mapping and higher level of aggregation is permitted for other arguments.
+- The map aims at a fine-scale representation that mirrors the texts' argumentative structure, including textually prominent subarguments.
+- Aggregation is permitted only where the texts themselves treat material summarily.
 
 *Scale of Logical Reconstruction*
-- Fine-scale analysis is required for select key arguments, with intermediate conclusions where appropriate, and consistent formalizations.
-- More coarse-scale analysis without intermediate conclusions and formalizations is permitted for other reconstructed arguments.
+- Fine-scale analysis is required for textually central arguments, with intermediate conclusions where the texts indicate inferential steps, and formalizations where they disambiguate readings.
+- More coarse-scale analysis is permitted for peripheral reconstructed arguments.
 
 
 ## Exactness Requirements (Precision)
 
 *Exactness of Annotations*
-- High-resolution annotation with precise span delimitation and carefully worded descriptions are required.
+- High-resolution annotation with precise span delimitation is required; descriptions shall stay close to the texts' own wording.
 
 *Exactness of Argument Map*
-- Highly precise argument maps are required, with carefully worded gists and propositions, and a precise layout of attack and support relations.
+- Highly precise argument maps are required; gists and propositions shall be worded so that the underlying passages remain recognizable.
 
 *Exactness of Logical Reconstructions*
-- High precision analyses for select key arguments are required, with careful formalizations and precisely worded gists, premises, and conclusions.
-- Less precise reconstructions of other arguments are acceptable.
+- High precision analyses for textually central arguments are required; premises and conclusions shall be worded as closely to the text as logical streamlining permits.
+- Less precise reconstructions of peripheral arguments are acceptable.
 
 
 ## Accuracy Requirements
@@ -199,14 +199,14 @@ update them accordingly.
 - High accuracy and exact fit of spans and descriptions to the source text are required; annotated relations follow the map where it departs from the text (*Accuracy of Argument Map*).
 
 *Accuracy of Argument Map*
-- All arguments and claims in maps should be traceable to passages in primary texts.
-- Wording of argument map nodes (propositions, gists) may deviate substantially from primary texts to achieve systematic clarity.
-- Mapped support and attack relations may deviate from dialectic structure as indicated in text, and should reflect actual (rather than intended) support and attack relations between argument map nodes. Where the map departs from a textually indicated relation, the annotated relation is revised accordingly, so that annotations and map agree (*Alignment Requirements*).
+- All arguments and claims in maps must be traceable to specific passages in primary texts.
+- Wording of argument map nodes shall stay close to the primary texts; deviations require an interpretive reason.
+- Mapped support and attack relations shall reflect the dialectic structure as indicated in the texts; departures (where indicated relations are untenable) are flagged and documented, and the annotated relation is revised with the map, so that annotations and map agree (*Alignment Requirements*).
 
 *Accuracy of Reconstructions*
-- Minimal accuracy for each reconstructed argument: It is required that some premises or conclusions can be traced back to primary texts.
-- Generally, logical reconstructions should prioritize systematic over exegetic accuracy: inferential correctness, overall plausibility, and attributability (coherence with text) of premises and conclusions is more important than textual traceability and verbatim fidelity.
-- Logical reconstructions should introduce inference steps and provide formalizations in function of and as appropriate for the argument's systematic complexity and difficulty (avoiding logical over-engineering).
+- Every premise and conclusion of a reconstructed argument is either traceable to primary texts or explicitly marked as an attributed implicit assumption, with the attribution justified.
+- Logical reconstructions prioritize exegetic over systematic accuracy: textual traceability and faithful attribution take precedence over inferential repair; weaknesses of the textual argument are exhibited, not fixed.
+- Arguments are formalized where formalization disambiguates between readings, not to strengthen them.
 
 
 ## Alignment Requirements

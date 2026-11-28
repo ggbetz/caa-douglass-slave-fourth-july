@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "ses_dde8b432affe53lCNxu40mWOXv",
+  "adapter": {
+    "name": "opencode-v2",
+    "runtime": "opencode 2.2.7"
+  },
+  "template": {
+    "version": "0.1.2",
+    "commit": "32ac22f",
+    "dirty": true
+  },
+  "client": "tui",
+  "label": null,
+  "started": "2026-11-28T09:20:28Z",
+  "ended": "2026-11-28T09:27:33Z",
+  "human_turns": 1,
+  "sessions": [
+    {
+      "id": "ses_dde8b432affe53lCNxu40mWOXv",
+      "parent": null,
+      "role": "onboarding",
+      "title": "Onboarding for caa exegetic analysis",
+      "outcome": "succeeded",
+      "started": "2026-11-28T09:20:28Z",
+      "ended": "2026-11-28T09:27:33Z",
+      "models": {
+        "huggingface-router/glm-flash-low": {
+          "messages": 39,
+          "tokens": {
+            "input": 86965,
+            "output": 6580,
+            "reasoning": 1617,
+            "cache_read": 755200,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 40,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    }
+  ]
+}
